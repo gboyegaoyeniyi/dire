@@ -40,7 +40,9 @@ fn main() -> Result<()> {
             let next_row_start = (i + 1) * FIRE_WIDTH;
 
             for j in 0..FIRE_WIDTH {
-                let pixel = pixel_buffer[next_row_start + j];
+                let x_offset: i32 = rand::random_range(-1..=1);
+                let col = (j as isize + x_offset as isize).clamp(0, (FIRE_WIDTH - 1) as isize) as usize;
+                let pixel = pixel_buffer[next_row_start + col];
                 let decay = rand::random_range(0..=2);
                 pixel_buffer[row_start + j] = (pixel - decay).max(0);
             }

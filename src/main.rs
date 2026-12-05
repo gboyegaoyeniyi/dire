@@ -29,7 +29,11 @@ fn main() -> Result<()> {
     window.set_target_fps(60);
 
     let mut framebuffer: Vec<u32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
-    let pixel_buffer: Vec<i32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
+    let mut pixel_buffer: Vec<i32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
+
+    let fuel_row_start = (FIRE_HEIGHT - 1) * FIRE_WIDTH + 0;
+
+    pixel_buffer[fuel_row_start..fuel_row_start + FIRE_WIDTH].fill(36);
     while window.is_open() && !window.is_key_down(Key::Escape) {
 
         for (i, &pixel) in pixel_buffer.iter().enumerate() {

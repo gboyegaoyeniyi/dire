@@ -35,6 +35,17 @@ fn main() -> Result<()> {
 
     pixel_buffer[fuel_row_start..fuel_row_start + FIRE_WIDTH].fill(36);
     while window.is_open() && !window.is_key_down(Key::Escape) {
+        for i in 0..FIRE_HEIGHT {
+            let row_start = i * FIRE_WIDTH + 0;
+            let pixel: i32;
+
+            if i >=37 {
+                pixel = 36;
+            } else {
+                pixel = i as i32;
+            }
+            pixel_buffer[row_start..row_start + FIRE_WIDTH].fill(pixel);
+        }
 
         for (i, &pixel) in pixel_buffer.iter().enumerate() {
             framebuffer[i] = FIRE_SPECTRUM[pixel as usize];

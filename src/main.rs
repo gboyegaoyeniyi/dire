@@ -28,8 +28,13 @@ fn main() -> Result<()> {
 
     window.set_target_fps(60);
 
-    let framebuffer: Vec<u32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
+    let mut framebuffer: Vec<u32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
+    let pixel_buffer: Vec<i32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
     while window.is_open() && !window.is_key_down(Key::Escape) {
+
+        for (i, &pixel) in pixel_buffer.iter().enumerate() {
+            framebuffer[i] = FIRE_SPECTRUM[pixel as usize];
+        }
         window
             .update_with_buffer(&framebuffer, FIRE_WIDTH, FIRE_HEIGHT)
             .unwrap();

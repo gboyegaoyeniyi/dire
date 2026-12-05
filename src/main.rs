@@ -1,3 +1,39 @@
-fn main() {
-    println!("Hello, world!");
+use std::io::Result;
+
+use minifb::{Key, Window, WindowOptions};
+
+const FIRE_HEIGHT: usize = 48;
+const FIRE_WIDTH: usize = 64;
+const WINDOW_SCALE_FACTOR: usize = 10;
+
+const WINDOW_HEIGHT: usize = FIRE_HEIGHT * WINDOW_SCALE_FACTOR;
+const WINDOW_WIDTH: usize = FIRE_WIDTH * WINDOW_SCALE_FACTOR;
+
+const FIRE_SPECTRUM: [u32; 37] = [
+    0x070707, 0x1F0707, 0x2F0F07, 0x470F07, 0x571707, 0x671F07, 0x771F07, 0x8F2707, 0x9F2F07,
+    0xAF3F07, 0xBF4707, 0xC74707, 0xDF4F07, 0xDF5707, 0xDF5707, 0xD75F07, 0xD75F07, 0xD7670F,
+    0xCF6F0F, 0xCF770F, 0xCF7F0F, 0xCF8717, 0xC78717, 0xC78F17, 0xC7971F, 0xBF9F1F, 0xBF9F1F,
+    0xBFA727, 0xBFA727, 0xBFAF2F, 0xB7AF2F, 0xB7B72F, 0xB7B737, 0xCFCF6F, 0xDFDF9F, 0xEFEFC7,
+    0xFFFFFF,
+];
+
+fn main() -> Result<()> {
+    let mut window = Window::new(
+        "DOOM of FIRE - ESC to Escape",
+        WINDOW_WIDTH,
+        WINDOW_HEIGHT,
+        WindowOptions::default(),
+    )
+    .unwrap_or_else(|e| panic!("{}", e));
+
+    window.set_target_fps(60);
+
+    let framebuffer: Vec<u32> = vec![0; FIRE_WIDTH * FIRE_HEIGHT];
+    while window.is_open() && !window.is_key_down(Key::Escape) {
+        window
+            .update_with_buffer(&framebuffer, FIRE_WIDTH, FIRE_HEIGHT)
+            .unwrap();
+    }
+
+    Ok(())
 }

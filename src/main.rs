@@ -1,4 +1,4 @@
-use std::io::Result;
+use std::{io::Result};
 
 use minifb::{Key, Window, WindowOptions};
 
@@ -35,16 +35,15 @@ fn main() -> Result<()> {
 
     pixel_buffer[fuel_row_start..fuel_row_start + FIRE_WIDTH].fill(36);
     while window.is_open() && !window.is_key_down(Key::Escape) {
-        for i in 0..FIRE_HEIGHT {
-            let row_start = i * FIRE_WIDTH + 0;
-            let pixel: i32;
+        for i in 0..FIRE_HEIGHT - 1 {
+            let row_start = i * FIRE_WIDTH;
+            let next_row_start = (i + 1) * FIRE_WIDTH;
 
-            if i >=37 {
-                pixel = 36;
-            } else {
-                pixel = i as i32;
+            for j in 0..FIRE_WIDTH {
+                let pixel = pixel_buffer[next_row_start + j];
+                let decay = rand::random_range(0..=2);
+                pixel_buffer[row_start + j] = (pixel - decay).max(0);
             }
-            pixel_buffer[row_start..row_start + FIRE_WIDTH].fill(pixel);
         }
 
         for (i, &pixel) in pixel_buffer.iter().enumerate() {
